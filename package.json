@@ -21,11 +21,11 @@
     "test:live": "tsx scripts/verify-live.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "3.1178.0",
-    "@aws-sdk/client-scheduler": "3.1178.0",
-    "@aws-sdk/client-secrets-manager": "3.1178.0",
+    "@aws-sdk/client-dynamodb": "3.1181.0",
+    "@aws-sdk/client-scheduler": "3.1181.0",
+    "@aws-sdk/client-secrets-manager": "3.1181.0",
     "commander": "15.1.0",
-    "nodemailer": "10.6.1",
+    "nodemailer": "10.6.2",
     "proper-lockfile": "4.1.2",
     "zod": "4.6.7"
   },
@@ -35,7 +35,7 @@
     "@types/proper-lockfile": "4.1.4",
     "@typescript/native": "npm:typescript@7.0.2",
     "esbuild": "0.28.2",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
