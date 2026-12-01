@@ -10,8 +10,8 @@ import { DynamoStore, type CloudStore } from './store.js';
 import { EventBridgeSchedules, type Schedules } from './schedules.js';
 
 const commandSchema = z.discriminatedUnion('command', [
-  z.object({ command: z.literal('submit'), requestId: z.string().uuid(), config: z.unknown() }).strict(),
-  z.object({ command: z.enum(['poll', 'status', 'cancel', 'resume', 'retry-notifications']), jobId: z.string().uuid() }).strict()
+  z.object({ command: z.literal('submit'), requestId: z.uuid(), config: z.unknown() }).strict(),
+  z.object({ command: z.enum(['poll', 'status', 'cancel', 'resume', 'retry-notifications']), jobId: z.uuid() }).strict()
 ]);
 export interface Context { invokedFunctionArn: string; getRemainingTimeInMillis(): number }
 export interface AppOptions {
