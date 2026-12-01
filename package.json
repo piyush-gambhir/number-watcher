@@ -21,9 +21,9 @@
     "test:live": "tsx scripts/verify-live.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "3.1181.0",
-    "@aws-sdk/client-scheduler": "3.1181.0",
-    "@aws-sdk/client-secrets-manager": "3.1181.0",
+    "@aws-sdk/client-dynamodb": "3.1183.0",
+    "@aws-sdk/client-scheduler": "3.1183.0",
+    "@aws-sdk/client-secrets-manager": "3.1183.0",
     "commander": "15.1.0",
     "nodemailer": "10.6.2",
     "proper-lockfile": "4.1.2",
