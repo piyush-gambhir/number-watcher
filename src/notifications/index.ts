@@ -33,7 +33,7 @@ export function createSender(channel: Channel, env: Env, fetch: Fetch = globalTh
   if (channel.type === 'email') {
     const from = channel.fromEnv ? secret(env, channel.fromEnv).trim() : channel.from;
     const to = channel.toEnv ? secret(env, channel.toEnv).split(',').map(value => value.trim()) : channel.to;
-    const addresses = z.object({ from: z.string().email(), to: z.array(z.string().email()).min(1).max(20) }).safeParse({ from, to });
+    const addresses = z.object({ from: z.email(), to: z.array(z.email()).min(1).max(20) }).safeParse({ from, to });
     if (!addresses.success) throw new Error(`Invalid email sender or recipients for notification channel ${channel.id}`);
     const email: EmailProvider = emailFactory(channel.provider, env, fetch);
     return { transport: `email:${email.type}`, send: event => email.send({

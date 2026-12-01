@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { readFile } from 'node:fs/promises';
 
 const envName = z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/);
-const httpsUrl = z.string().url().refine(value => {
+const httpsUrl = z.url().refine(value => {
   const url = new URL(value);
   return url.protocol === 'https:' && !url.username && !url.password;
 }, 'Expected an HTTPS URL without embedded credentials');
@@ -22,7 +22,7 @@ const telnyx = z.object({
   purchase: z.object({
     connectionId: z.string().regex(/^\d+$/).optional(),
     expectedVoiceWebhookUrl: httpsUrl.optional(),
-    messagingProfileId: z.string().uuid().optional(),
+    messagingProfileId: z.uuid().optional(),
     expectedSmsWebhookUrl: httpsUrl.optional()
   }).strict().optional()
 }).strict();
@@ -32,8 +32,8 @@ const channel = z.discriminatedUnion('type', [
   z.object({
     id: z.string().regex(/^[a-zA-Z0-9_-]+$/), type: z.literal('email'),
     provider: z.enum(['auto', 'smtp', 'resend']).default('auto'),
-    from: z.string().email().optional(), fromEnv: envName.optional(),
-    to: z.array(z.string().email()).min(1).max(20).optional(), toEnv: envName.optional()
+    from: z.email().optional(), fromEnv: envName.optional(),
+    to: z.array(z.email()).min(1).max(20).optional(), toEnv: envName.optional()
   }).strict()
 ]);
 
