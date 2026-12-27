@@ -1,5 +1,5 @@
 import process from "node:process";
-import { cp, readFile, access } from "node:fs/promises";
+import { cp, readFile, access, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
@@ -11,4 +11,8 @@ for (const [, ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
 }
 for (const [, id] of html.matchAll(/aria-controls="([^"]+)"/g))
   assert(html.includes('id="' + id + '"'), id);
-await cp("public", ".output", { recursive: true });
+const cloudflare = process.argv.includes("--cloudflare");
+const output = cloudflare ? ".output/cloudflare/number-watcher" : ".output";
+if (cloudflare)
+  await rm(".output/cloudflare", { recursive: true, force: true });
+await cp("public", output, { recursive: true });
