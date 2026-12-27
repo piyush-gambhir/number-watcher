@@ -18,7 +18,10 @@
     "typecheck:compat": "node node_modules/typescript/bin/tsc --noEmit",
     "lint": "eslint src test scripts",
     "test": "vitest run",
-    "test:live": "tsx scripts/verify-live.ts"
+    "test:live": "tsx scripts/verify-live.ts",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "node apps/web/build.mjs",
+    "web:check": "node --check apps/web/public/site.js && node apps/web/build.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1192.0",
@@ -43,5 +46,8 @@
   },
   "overrides": {
     "@typescript/native": "$@typescript/native"
-  }
+  },
+  "workspaces": [
+    "apps/*"
+  ]
 }

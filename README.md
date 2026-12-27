@@ -212,3 +212,10 @@ npm run test:live -- --env-file /path/to/uat.env --providers twilio --area-codes
 Use `--providers twilio,telnyx` to check both. Twilio accepts `TWILIO_ACCOUNT_SID` with either `TWILIO_API_KEY_SID`/`TWILIO_API_KEY_SECRET` or `TWILIO_AUTH_TOKEN`. Telnyx requires `TELNYX_API_KEY`. Credentials are read in memory and never copied to the project. The verifier blocks all provider mutations, captures notifications locally, uses temporary ignored state, and prints a redacted summary. Missing credentials are reported as untested, never as a passed check. Exit codes: 0 for all selected checks passing, 1 for a failed check, 2 for missing provider credentials, and 3 for no inventory within the bounded test window. No external Slack/email messages are sent by this command.
 
 See [SPEC.md](SPEC.md) for the full contract and runtime limits. Additional phone-number providers implement the internal [Provider interface](src/types.ts); shared scheduling, accounting, state, and notifications stay in the engine.
+
+## Website workspace
+
+The product site lives in [`apps/web`](apps/web). From the repository root, run
+`make web-dev` for a local preview on port 3000 (Python 3 and npm), or
+`make web-check` to check the scripts and links and build the static site in
+`apps/web/.output` with Node.js. The website has no runtime dependencies.
