@@ -24,9 +24,9 @@
     "web:check": "node --check apps/web/public/site.js && node apps/web/build.mjs"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "3.1192.0",
-    "@aws-sdk/client-scheduler": "3.1192.0",
-    "@aws-sdk/client-secrets-manager": "3.1192.0",
+    "@aws-sdk/client-dynamodb": "3.1197.0",
+    "@aws-sdk/client-scheduler": "3.1197.0",
+    "@aws-sdk/client-secrets-manager": "3.1197.0",
     "commander": "15.1.0",
     "nodemailer": "10.6.7",
     "proper-lockfile": "4.1.2",
@@ -41,7 +41,7 @@
     "eslint": "10.17.0",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   },
   "overrides": {
