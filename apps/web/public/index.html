@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Number Watcher | Find the right phone number</title>
+    <meta
+      name="description"
+      content="Watch US local inventory on Twilio and Telnyx for a match, then hear about it in Slack or email."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top" style="--tone: #b2e7ff">
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a href="#top" class="brand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M13 2a9 9 0 0 1 9 9" />
+              <path d="M13 6a5 5 0 0 1 5 5" />
+              <path
+                d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
+              /></svg
+            >Number Watcher</a
+          >
+          <a href="#examples">Examples</a><a href="#setup">Setup</a>
+          <a href="https://github.com/piyush-gambhir/number-watcher#readme"
+            >Docs</a
+          ><a href="https://github.com/piyush-gambhir/number-watcher"
+            ><img
+              class="mark"
+              src="brands/github.png"
+              alt=""
+              width="24"
+              height="24"
+            />GitHub</a
+          >
+        </nav>
+        <div class="pitch">
+          <div>
+            <h1>Find the right phone number</h1>
+            <p>
+              Watch US local inventory on Twilio and Telnyx for a match, then
+              hear about it in Slack or email.
+            </p>
+            <div class="actions">
+              <a class="action" href="#setup"
+                >Get started
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+              <a href="https://github.com/piyush-gambhir/number-watcher#readme"
+                >Read docs
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="print-scene" href="#preview"
+        ><span><strong>Number results</strong>Try the preview</span></a
+      >
+      <div class="partners">
+        <span
+          ><img
+            class="mark"
+            src="brands/twilio.png"
+            alt=""
+            width="24"
+            height="24"
+          />Twilio</span
+        ><span
+          ><img
+            class="mark"
+            src="brands/telnyx.png"
+            alt=""
+            width="24"
+            height="24"
+          />Telnyx</span
+        ><span
+          ><img
+            class="mark"
+            src="brands/slack.png"
+            alt=""
+            width="24"
+            height="24"
+          />Slack</span
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="preview">
+        <div class="story">
+          <small
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m18 16 4-4-4-4" />
+              <path d="m6 8-4 4 4 4" />
+              <path d="m14.5 4-5 16" /></svg
+            >Inventory watcher · Open source</small
+          >
+          <h2>Start with a notification</h2>
+          <p>
+            Compare three example watches. Validate the request offline first.
+            Keep notify mode selected until you are ready for a provider to
+            charge for a purchase.
+          </p>
+        </div>
+        <div
+          role="group"
+          class="showcase list"
+          aria-label="Interactive preview"
+        >
+          <div class="surface">
+            <div class="chrome">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M13 2a9 9 0 0 1 9 9" />
+                <path d="M13 6a5 5 0 0 1 5 5" />
+                <path
+                  d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
+                /></svg
+              ><strong>Number Watcher</strong><small>Sample</small>
+            </div>
+            <div class="stage" aria-live="polite">
+              <div class="scene">
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                    />
+                    <path
+                      d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                    />
+                    <path
+                      d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                    />
+                  </svg>
+                  210</small
+                ><b>San Antonio</b><span>Voice + SMS</span
+                ><code
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Notify · 2 matches</code
+                >
+              </div>
+              <div class="scene" hidden>
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                    />
+                    <path
+                      d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                    />
+                    <path
+                      d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                    />
+                  </svg>
+                  415</small
+                ><b>San Francisco</b><span>Voice</span
+                ><code
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Notify · 1 match</code
+                >
+              </div>
+              <div class="scene" hidden>
+                <small
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                    />
+                    <path
+                      d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                    />
+                    <path
+                      d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                    />
+                  </svg>
+                  312</small
+                ><b>Chicago</b><span>SMS</span
+                ><code
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Notify · 3 matches</code
+                >
+              </div>
+            </div>
+            <div class="switch" role="group" aria-label="Preview options">
+              <button aria-pressed="true">210</button
+              ><button aria-pressed="false">415</button
+              ><button aria-pressed="false">312</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="examples">
+        <div>
+          <h2>Walkthrough</h2>
+          <div class="choices" role="group" aria-label="Examples">
+            <button aria-controls="panel-0" aria-pressed="true">Match</button
+            ><button aria-controls="panel-1" aria-pressed="false">Notify</button
+            ><button aria-controls="panel-2" aria-pressed="false">
+              Purchase
+            </button>
+          </div>
+        </div>
+        <div aria-live="polite" style="min-width: 0">
+          <div class="example" id="panel-0">
+            <pre><code>Area codes</code></pre>
+            <p>
+              Choose the area codes, capabilities, providers and total number of
+              matches you need.
+            </p>
+          </div>
+          <div class="example" id="panel-1" hidden>
+            <pre><code>notify</code></pre>
+            <p>
+              Receive matching numbers without buying them. Choose email or
+              Slack for delivery.
+            </p>
+          </div>
+          <div class="example" id="panel-2" hidden>
+            <pre><code>purchase</code></pre>
+            <p>
+              Only enable purchase mode when you intend to buy numbers. The
+              quantity limit applies across providers.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="setup">
+        <div>
+          <h2>Get started</h2>
+          <p>
+            Run from a local clone using Node 24. Configure provider credentials
+            and notification settings as described in the setup guide. Start in
+            notify mode.
+          </p>
+        </div>
+        <div class="install">
+          <pre><code>npm ci
+npm run build</code></pre>
+          <button class="copy">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            ><span aria-live="polite">Copy</span>
+          </button>
+        </div>
+      </section>
+      <section class="notes">
+        <div>
+          <h2>Common questions</h2>
+          <a href="https://github.com/piyush-gambhir/number-watcher#readme"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5v16" />
+              <path
+                d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+              />
+            </svg>
+            Project guide
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg
+          ></a>
+        </div>
+        <div>
+          <details>
+            <summary>
+              Can I check a request offline?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Copy examples/notify.json into requests and edit the provider
+              settings. Use node dist/cli.js check --config
+              requests/example.json --offline with your filename.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Does queueing contact the provider?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Adding a request stores a snapshot in .state. The worker contacts
+              providers later. Editing the original JSON does not change an
+              existing job.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How does quantity work?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              The requested quantity is shared across providers. A request for
+              two numbers does not mean two numbers from each provider.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#top" class="brand"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M13 2a9 9 0 0 1 9 9" />
+            <path d="M13 6a5 5 0 0 1 5 5" />
+            <path
+              d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
+            /></svg
+          >Number Watcher</a
+        ><a href="https://github.com/piyush-gambhir/number-watcher#readme"
+          >Documentation</a
+        ><a href="https://github.com/piyush-gambhir/number-watcher/issues"
+          >Issues
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" /></svg
+        ></a>
+      </div>
+      <div class="credit">
+        Independent project. Product names and logos belong to their respective
+        owners. <a href="brands/sources.md">Logo sources</a>
+      </div>
+    </footer>
+  </body>
+</html>
